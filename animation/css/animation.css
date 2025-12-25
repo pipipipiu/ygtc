@@ -1,0 +1,752 @@
+/* Animation Page Specific Styles */
+@import "../../css/main.css";
+
+.animation-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-dark);
+}
+
+.animation-hero__video-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.animation-hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease;
+}
+
+/* Gradient Overlay */
+.animation-hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.4) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Bottom Left Info */
+.animation-info {
+  position: absolute;
+  bottom: 8vh;
+  left: 5vw;
+  z-index: 10;
+  max-width: 35vw;
+  color: var(--color-white);
+  pointer-events: auto;
+  opacity: 0; /* Animated in */
+  transform: translateY(20px);
+}
+
+.animation-info__logo-text {
+  font-family: "PingFang SC", serif;
+  font-size: 4rem;
+  font-weight: bold;
+  color: #d4af37; /* Gold-ish color similar to the reference image text 'Green Snake' */
+  margin-bottom: 1rem;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.animation-info__title {
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  border-left: 2px solid var(--color-white);
+  padding-left: 10px;
+}
+
+.animation-info__desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 25px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+.animation-info__btn {
+  padding: 10px 24px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.animation-info__btn:hover {
+  background: var(--color-white);
+  color: var(--color-dark);
+}
+
+/* Bottom Right List */
+.animation-list {
+  position: absolute;
+  bottom: 8vh;
+  right: 5vw;
+  z-index: 10;
+  display: flex;
+  align-items: center; /* Center arrow vertically with items */
+  gap: 20px;
+  pointer-events: auto;
+}
+
+/* Viewport for animation masking */
+.animation-list__viewport {
+  position: relative;
+  /* Content width: 3 items * 240px + 2 gaps * 20px = 760px */
+  width:40vw;
+  height: 220px; /* Allow enough height for item + title */
+  /* Add padding to accommodate scale(1.05) and box-shadow */
+  padding: 30px 40px;
+  overflow: hidden;
+  /* Compensate for padding to maintain visual layout */
+  margin: -30px -40px;
+}
+
+/* Group container for items (animated) */
+.animation-list__group {
+  display: flex;
+  gap: 20px;
+  position: absolute;
+  /* Position inside the padding area */
+  top: 30px;
+  left: 40px;
+  width: 100%;
+}
+
+.animation-item-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 12vw;
+  flex-shrink: 0;
+}
+
+.animation-item {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  background: #000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.animation-item.active {
+  border-color: var(--color-white);
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.animation-item__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.animation-item:hover .animation-item__img,
+.animation-item.active .animation-item__img {
+  opacity: 1;
+}
+
+.animation-item__title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  transition: color 0.3s ease;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.animation-item-wrapper.active .animation-item__title {
+  color: #fff;
+  border-top-color: #fff;
+}
+
+/* Arrow Button */
+.animation-list__next {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  padding: 0;
+  margin-left: 2vw;
+  z-index: 20;
+}
+
+.animation-list__next:hover {
+  color: #fff;
+  transform: translateX(5px);
+}
+
+.animation-list__next svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Navigation Active State */
+.header__nav-link.active {
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Original Works Section (Updated 3D Carousel)
+   ========================================================================== */
+.original-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #000;
+  color: var(--color-white);
+  padding: 0; /* Full screen feel */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 80vw; /* 3D Perspective */
+}
+
+.original-section__header {
+  position: absolute;
+  top: 10vh;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.original-section__title {
+  font-family: serif;
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--color-white);
+  text-shadow: 0 5px 15px rgba(0,0,0,0.8);
+}
+
+/* Carousel Container */
+.original-carousel {
+  position: relative;
+  width: 100%;
+  height: 66vh; /* Increased from 60vh to take more vertical space */
+  margin-top: 5vh; /* Reduced margin to pull up slightly */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  cursor: grab;
+}
+
+.original-carousel:active {
+  cursor: grabbing;
+}
+
+.original-carousel__track {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  /* Will be rotated by JS */
+}
+
+/* Cards */
+.original-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26vw; /* Increased from 20vw */
+  max-width: 500px;
+  aspect-ratio: 3/4;
+  margin-top: -17.33vw; /* ~26 * 1.333 / 2 */
+  margin-left: -13vw; /* Half of width */
+  border-radius: 15px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  /* Backface visibility: hidden if we don't want to see them when turned around, 
+     but for a loop we might want to see back or fade them out */
+  backface-visibility: hidden; 
+  -webkit-backface-visibility: hidden;
+  transition: opacity 0.3s;
+  user-select: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+@media (max-width: 768px) {
+  .original-card {
+    width: 55vw; /* Increased from 40vw */
+    margin-top: -36.6vw;
+    margin-left: -27.5vw;
+  }
+}
+
+.original-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  border-radius: 15px;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+/* ==========================================================================
+   Classics Section (Dual Marquee)
+   ========================================================================== */
+.classics-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #080808; /* Slightly lighter than pure black */
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 5vh 0;
+}
+
+.classics-section__header {
+  text-align: center;
+  margin-bottom: 5vh;
+  z-index: 10;
+  padding: 0 20px;
+}
+
+.classics-section__title {
+  font-family: serif;
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+  color: var(--color-white);
+}
+
+.classics-section__subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.classics-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3vw;
+  cursor: grab;
+  user-select: none;
+}
+
+.classics-container:active {
+  cursor: grabbing;
+}
+
+.classics-row-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 3vw;
+}
+
+.classics-row-title {
+  font-size: 2vw;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+}
+
+.classics-row {
+  display: flex;
+  gap: 1.5vw;
+  width: max-content; /* Ensure it fits all items */
+  will-change: transform;
+}
+
+.classics-item {
+  width: 15vw; /* Desktop size */
+  aspect-ratio: 3/4; /* Portrait */
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.classics-item:hover {
+  transform: scale(1.02);
+  z-index: 2;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.classics-item__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Overlay with info on hover */
+.classics-item__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+}
+
+.classics-item:hover .classics-item__overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.classics-item__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.classics-item__desc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+}
+
+
+/* ==========================================================================
+   Combined Merch & Partners Section (100vh total)
+   ========================================================================== */
+.combined-section {
+  width: 100%;
+  height: 100vh;
+  min-height: 800px; /* Ensure visibility on very short screens */
+  display: flex;
+  flex-direction: column;
+  background-color: #0c0c0c;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Merch Subsection --- */
+.merch-subsection {
+  flex: 1; /* Takes all available space */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  min-height: 0; /* Important for flex container */
+  padding-top: 5vh;
+}
+
+.merch-section__header {
+  text-align: center;
+  margin-bottom: 5vh;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.merch-section__title {
+  font-family: serif;
+  font-size: 2.5rem; /* Slightly smaller for compact layout */
+  font-weight: 300;
+  margin-bottom: 0.2rem;
+  color: var(--color-white);
+}
+
+.merch-section__subtitle {
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.merch-scroll-container {
+  width: 100%;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  padding: 0 0 20px 0;
+}
+
+.merch-scroll-container:active {
+  cursor: grabbing;
+}
+
+.merch-row {
+  display: flex;
+  gap: 2vw;
+  width: max-content;
+  padding: 0 5vw;
+}
+
+.merch-item {
+  width: 16vw; /* Reduced from 18vw to fit better */
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s ease;
+}
+
+.merch-item:hover {
+  transform: translateY(-5px);
+}
+
+.merch-item__img-wrapper {
+  width: 100%;
+  aspect-ratio: 1; 
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1a1a1a;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.merch-item__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.merch-item:hover .merch-item__img {
+  transform: scale(1.05);
+}
+
+.merch-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.merch-item__title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.merch-item__price {
+  font-size: 1.1rem;
+  color: #fff;
+  font-weight: bold;
+}
+
+/* --- Partners Subsection --- */
+.partners-subsection {
+  flex-shrink: 0; /* Keep size based on content */
+  padding: 3vh 0 6vh 0; /* Add bottom padding */
+  background: transparent;
+  color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.partners-section__header {
+  text-align: center;
+  margin-bottom: 3vh;
+}
+
+.partners-section__title {
+  font-family: serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--color-white);
+  margin-bottom: 0.2rem;
+}
+
+.partners-section__subtitle {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 2px;
+}
+
+.clients-marquee-wrapper {
+  overflow: hidden;
+  position: relative;
+  padding: 10px 0;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.clients-grid {
+  display: flex;
+  gap: 60px;
+  width: max-content;
+  align-items: center;
+}
+
+.client-logo img {
+  height: 50px;
+  width: auto;
+  opacity: 0.5;
+  transition: opacity 0.3s, filter 0.3s;
+  filter: grayscale(100%) brightness(1.2);
+}
+
+.client-logo img:hover {
+  opacity: 1;
+  filter: grayscale(0%) brightness(1);
+}
+
+/* Remove old scene classes */
+.partners-scene, .partner-layer, .partner-logo {
+  display: none;
+}
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .animation-info {
+    max-width: 50vw;
+  }
+  .classics-item {
+    width: 30vw;
+  }
+  .merch-item {
+    width: 25vw;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Allow natural height scrolling on mobile */
+  .combined-section {
+    height: auto;
+    min-height: 100vh;
+  }
+  
+  .merch-subsection {
+    padding: 8vh 0 4vh 0;
+  }
+
+  .merch-section__title, .partners-section__title {
+    font-size: 2rem;
+  }
+  
+  .merch-item {
+    width: 50vw;
+  }
+  
+  .clients-grid {
+    gap: 30px;
+  }
+  
+  .client-logo img {
+    height: 35px;
+  }
+  
+  /* ... Previous responsive styles ... */
+  .animation-info {
+    bottom: 22vh;
+    left: 5vw;
+    right: 5vw;
+    max-width: none;
+    text-align: left;
+  }
+  
+  .animation-info__logo-text {
+    font-size: 2.5rem;
+  }
+  
+  .animation-list {
+    bottom: 5vh;
+    right: 0;
+    left: 0;
+    overflow-x: auto;
+    padding: 0 5vw;
+    justify-content: flex-start;
+    gap: 15px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .animation-list__viewport {
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .animation-list__group {
+    position: relative;
+    width: max-content;
+    left: auto !important; 
+    top: auto !important;
+    opacity: 1 !important;
+  }
+  
+  .animation-list__next {
+    display: none; 
+  }
+  
+  .animation-list::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .animation-item-wrapper {
+    width: 160px;
+  }
+
+  .animation-item {
+    height: 90px;
+    flex-shrink: 0;
+  }
+
+  .original-section__title {
+    font-size: 2rem;
+  }
+
+  .classics-item {
+    width: 45vw; 
+  }
+  .classics-row {
+    gap: 10px;
+  }
+  .classics-container {
+    gap: 20px;
+  }
+  .classics-row-title {
+    font-size: 0.95rem;
+  }
+}

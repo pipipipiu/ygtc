@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人才教育 - 与光同尘</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="css/talent.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header class="header" data-scroll-header>
+    <div class="header__container">
+      <a href="../index.html" class="header__logo">
+        <img src="../assets/images/0-logo.png" alt="与光同尘" class="header__logo-img">
+      </a>
+      
+      <nav class="header__nav">
+        <a href="#" class="header__nav-link active">人才教育</a>
+        <!-- Add other links as needed or keep simple for this module -->
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button class="header__menu-btn" aria-label="菜单">
+        <span class="header__menu-line"></span>
+        <span class="header__menu-line"></span>
+        <span class="header__menu-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="talent-hero" id="talent-hero">
+      <!-- Container for the floating works -->
+      <div class="talent-hero__container" id="talent-container">
+        <!-- Works will be injected here by JS -->
+      </div>
+      
+      <!-- Optional: Background or Overlay -->
+      <div class="talent-hero__bg"></div>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../js/gsap.min.js"></script>
+  <script src="../js/ScrollTrigger.min.js"></script>
+  
+  <!-- Use module scripts -->
+  <script type="module" src="js/talent.js"></script>
+</body>
+</html>
+

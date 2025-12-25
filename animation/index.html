@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>影视动画 - 与光同尘</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="css/animation.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header class="header" data-scroll-header>
+    <div class="header__container">
+      <a href="../index.html" class="header__logo">
+        <img src="../assets/images/0-logo.png" alt="与光同尘" class="header__logo-img">
+      </a>
+      
+      <nav class="header__nav">
+        <a href="#hot" class="header__nav-link active" data-i18n="nav.anim_hot">热播作品</a>
+        <a href="#original" class="header__nav-link" data-i18n="nav.anim_original">与光原创</a>
+        <a href="#classics" class="header__nav-link" data-i18n="nav.anim_classics">影视精品</a>
+        <a href="#merch" class="header__nav-link" data-i18n="nav.anim_merch">影视周边</a>
+        <a href="#contact" class="header__nav-link" data-i18n="nav.anim_contact">联系合作</a>
+            <!-- 语言选择器 -->
+      <div class="language-selector language-selector--header">
+        <div class="language-selector__wrapper">
+          <button class="language-selector__button" data-language-toggle aria-label="选择语言">
+            <span class="language-selector__current" data-language-current>简</span>
+            <svg class="language-selector__arrow" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="language-selector__dropdown" data-language-dropdown>
+            <button class="language-selector__option" data-language-option="zh">简</button>
+            <button class="language-selector__option" data-language-option="zh_TW">繁</button>
+            <button class="language-selector__option" data-language-option="en">English</button>
+            <button class="language-selector__option" data-language-option="vi">Tiếng Việt</button>
+            <button class="language-selector__option" data-language-option="th">ไทย</button>
+          </div>
+        </div>
+      </div>
+      </nav>
+      
+      <!-- 移动端菜单按钮 -->
+      <button class="header__menu-btn" aria-label="菜单">
+        <span class="header__menu-line"></span>
+        <span class="header__menu-line"></span>
+        <span class="header__menu-line"></span>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <nav class="header__mobile-nav">
+      <a href="#hot" class="header__mobile-link active" data-i18n="nav.anim_hot">热播作品</a>
+      <a href="#original" class="header__mobile-link" data-i18n="nav.anim_original">与光原创</a>
+      <a href="#classics" class="header__mobile-link" data-i18n="nav.anim_classics">影视精品</a>
+      <a href="#merch" class="header__mobile-link" data-i18n="nav.anim_merch">影视周边</a>
+      <a href="#contact" class="header__mobile-link" data-i18n="nav.anim_contact">联系合作</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="animation-hero">
+       <div class="animation-hero__video-container">
+         <video id="hero-video" class="animation-hero__video" autoplay muted loop playsinline>
+           <!-- Source will be set by JS -->
+         </video>
+       </div>
+       <div class="animation-hero__overlay"></div>
+       
+       <!-- Info Overlay (Bottom Left) -->
+       <div class="animation-info" id="animation-info">
+          <!-- Injected by JS -->
+       </div>
+
+       <!-- Selection List (Bottom Right) -->
+       <div class="animation-list" id="animation-list">
+          <!-- Injected by JS -->
+       </div>
+    </section>
+
+    <!-- Original Works Section -->
+    <section id="original" class="original-section">
+      <div class="original-section__header">
+        <h2 class="original-section__title">与光原创</h2>
+      </div>
+      
+      <div class="original-carousel" id="original-carousel">
+        <div class="original-carousel__track" id="original-track">
+          <!-- Items injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Classics Section (New) -->
+    <section id="classics" class="classics-section">
+      <div class="classics-section__header">
+        <h2 class="classics-section__title">影视精品</h2>
+        <div class="classics-section__subtitle">Film Classics</div>
+      </div>
+      
+      <div class="classics-container" id="classics-container">
+        <div class="classics-row" id="classics-row-1"></div>
+        <div class="classics-row" id="classics-row-2"></div>
+      </div>
+    </section>
+
+    <!-- Combined Merch & Partners Section -->
+    <section class="combined-section">
+      <!-- Merch Subsection -->
+      <div id="merch" class="merch-subsection">
+        <div class="merch-section__header">
+          <h2 class="merch-section__title">影视周边</h2>
+          <div class="merch-section__subtitle">Merchandise</div>
+        </div>
+        <div class="merch-scroll-container" id="merch-scroll-container">
+           <div class="merch-row" id="merch-row">
+             <!-- Injected by JS -->
+           </div>
+        </div>
+      </div>
+
+      <!-- Partners / Contact Subsection -->
+      <div id="contact" class="partners-subsection">
+        <div class="partners-section__header">
+          <h2 class="partners-section__title">合作客户</h2>
+          <div class="partners-section__subtitle">Our Partners</div>
+        </div>
+        <div class="clients-marquee-wrapper">
+          <div class="clients-grid" id="clients-grid">
+             <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="../js/gsap.min.js"></script>
+  <script src="../js/ScrollTrigger.min.js"></script>
+  <script src="../js/hls.min.js"></script>
+  <script src="../js/i18n.js"></script>
+  
+  <!-- Use module scripts -->
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="js/animation.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="与光同尘 - AIGC 商业内容新生态">
+  <title>与光同尘</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header class="header" data-scroll-header>
+    <div class="header__container">
+      <a href="/" class="header__logo">
+        <img src="assets/images/0-logo.png" alt="与光同尘" class="header__logo-img">
+      </a>
+      
+      <nav class="header__nav">
+        <a href="animation/index.html" class="header__nav-link" data-i18n="nav.animation">影视动画</a>
+        <a href="business/index.html" class="header__nav-link" data-i18n="nav.commercial">商业广告</a>
+        <a href="education/index.html" class="header__nav-link" data-i18n="nav.education">人才教育</a>
+        <a href="#platform" class="header__nav-link" data-i18n="nav.platform">软件平台</a>
+        <a href="#global" class="header__nav-link" data-i18n="nav.global">与光全球</a>
+        <a href="#about" class="header__nav-link" data-i18n="nav.about">关于与光</a>
+            <!-- 语言选择器 -->
+      <div class="language-selector language-selector--header">
+        <div class="language-selector__wrapper">
+          <button class="language-selector__button" data-language-toggle aria-label="选择语言">
+            <span class="language-selector__current" data-language-current>简</span>
+            <svg class="language-selector__arrow" width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="language-selector__dropdown" data-language-dropdown>
+            <button class="language-selector__option" data-language-option="zh">简</button>
+            <button class="language-selector__option" data-language-option="zh_TW">繁</button>
+            <button class="language-selector__option" data-language-option="en">English</button>
+            <button class="language-selector__option" data-language-option="vi">Tiếng Việt</button>
+            <button class="language-selector__option" data-language-option="th">ไทย</button>
+          </div>
+        </div>
+      </div>
+      </nav>
+      
+  
+      
+      <!-- 移动端菜单按钮 -->
+      <button class="header__menu-btn" aria-label="菜单">
+        <span class="header__menu-line"></span>
+        <span class="header__menu-line"></span>
+        <span class="header__menu-line"></span>
+      </button>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <nav class="header__mobile-nav">
+      <a href="animation/index.html" class="header__mobile-link" data-i18n="nav.animation">影视动画</a>
+      <a href="business/index.html" class="header__mobile-link" data-i18n="nav.commercial">商业广告</a>
+      <a href="#education" class="header__mobile-link" data-i18n="nav.education">人才教育</a>
+      <a href="#platform" class="header__mobile-link" data-i18n="nav.platform">软件平台</a>
+      <a href="#global" class="header__mobile-link" data-i18n="nav.global">与光全球</a>
+      <a href="#about" class="header__mobile-link" data-i18n="nav.about">关于与光</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- 视频轮播区域 -->
+    <section class="hero" data-scroll-section>
+      <div class="hero__video-container">
+        <video 
+          class="hero__video" 
+          autoplay 
+          muted 
+          loop
+          playsinline
+          data-video-player>
+          <source src="assets/videos/video_WebTitle/video_WebTitle.m3u8" type="application/vnd.apple.mpegurl">
+        </video>
+      </div>
+      <div class="hero__text-overlay">
+        <span class="hero__text-label" data-i18n="hero.label">AI 动画漫剧</span>
+        <h2 class="hero__text-title" data-i18n="hero.title">超燃剧集热映中!</h2>
+      </div>
+      <div class="hero__dots">
+        <button class="hero__dot hero__dot--active" data-video-dot="0" aria-label="视频1"></button>
+        <button class="hero__dot" data-video-dot="1" aria-label="视频2"></button>
+        <button class="hero__dot" data-video-dot="2" aria-label="视频3"></button>
+      </div>
+      <div class="hero__gradient-bottom"></div>
+    </section>
+
+    <!-- 角色展示区域 -->
+    <section class="character-showcase" data-scroll-section>
+      <div class="character-showcase__gradient-top"></div>
+      <div class="character-showcase__slider-wrapper" data-showcase-slider>
+        <!-- 轮播项容器 - 由 JavaScript 动态生成 -->
+        <div class="character-showcase__slider-track" data-slider-track></div>
+        
+        <!-- 圆点容器 - 由 JavaScript 动态生成 -->
+        <div class="character-showcase__dots" data-showcase-dots></div>
+      </div>
+      <div class="character-showcase__gradient-bottom"></div>
+    </section>
+
+    <!-- 商业内容区域 -->
+    <section class="business-section" data-scroll-section>
+      <div class="business-section__gradient-top" style="height: 18rem;"></div>
+      <div class="business-section__container">
+        <div class="business-section__content">
+          <div class="business-section__title" data-animate-title>
+            <img src="assets/images/3-Yuguang Global.png" alt="与光全球" class="business-section__title-img">
+          </div>
+          <div class="business-section__description" data-animate-description data-i18n="business.description">
+            与光同尘是产学研一体的文化科技公司，基于十年影视广告行业沉淀，通过AIGC技术赋能创意价值跃迁，重塑商业影视产业。<br><br>
+            公司深耕AI影像技术研发与商业化应用，自主开发AI影视创制平台，构建涵盖影视IP、商业广告、教育培训、应用软件等全链路智能影像解决方案，推动影视内容产业从"人力密集型"向"高效智能化"转型。
+          </div>
+        </div>
+        
+        <div class="business-section__map">
+          <iframe src="map/index.html" class="business-section__map-iframe" frameborder="0" scrolling="no"></iframe>
+        </div>
+ 
+      </div>
+      <div class="character-business-section-bottom"  ></div>
+    </section>
+
+        <!-- 底部卡片区域 -->
+    <section class="bottom-cards" data-scroll-section>
+      <div class="bottom-cards__container">
+        
+        <!-- Card 1: 解决方案 -->
+        <a href="#solution" class="rt-landing-home-link-item w-inline-block" data-orbit-trigger="yan">
+          <div class="rt-card-top-row">
+            <div class="rt-text-style-h5 rt-text-color-white" data-i18n="bottomCards.solutionTitle">解决方案</div>
+            <img src="assets/images/转绘.png" class="rt-card-top-icon" alt="icon">
+          </div>
+          <div class="rt-card-middle-row">
+            <ul class="bottom-cards__card-list">
+              <li data-i18n="bottomCards.solutionItem1">降本增效</li>
+              <li data-i18n="bottomCards.solutionItem2">内容创意提升</li>
+              <li data-i18n="bottomCards.solutionItem3">组织效能升级</li>
+            </ul>
+            <div class="rt-landing-home-visit-arrow">
+              <img  alt="Arrow" src="assets/images/0-Arrow.png" loading="lazy"/>
+            </div>
+          </div>
+          <div class="rt-landing-home-img">
+            <img width="352" height="352" alt="解决方案" src="assets/images/4-1.png" loading="lazy" class="rt-desktop-image-full rt-auto-fit rt-radius" data-i18n-alt="bottomCards.solution"/>
+          </div>
+          <div class="rt-landing-home-overlay"></div>
+        </a>
+        
+        <!-- Card 2: 加入学习 -->
+        <a href="#learn" class="rt-landing-home-link-item w-inline-block" data-orbit-trigger="xue">
+          <div class="rt-card-top-row">
+            <div class="rt-text-style-h5 rt-text-color-white" data-i18n="bottomCards.learnTitle">加入学习</div>
+            <img src="assets/images/超分.png" class="rt-card-top-icon" alt="icon">
+          </div>
+          <div class="rt-card-middle-row">
+            <ul class="bottom-cards__card-list">
+              <li data-i18n="bottomCards.learnItem1">AI 商业创作</li>
+              <li data-i18n="bottomCards.learnItem2">动态漫课程</li>
+              <li data-i18n="bottomCards.learnItem3">短剧</li>
+            </ul>
+            <div class="rt-landing-home-visit-arrow">
+              <img  alt="Arrow" src="assets/images/0-Arrow.png" loading="lazy"/>
+            </div>
+          </div>
+          <div class="rt-landing-home-img">
+            <img width="352" height="352" alt="加入学习" src="assets/images/4-2.png" loading="lazy" class="rt-desktop-image-full rt-auto-fit rt-radius" data-i18n-alt="bottomCards.learn"/>
+          </div>
+          <div class="rt-landing-home-overlay"></div>
+        </a>
+        
+        <!-- Card 3: 立即创作 -->
+        <a href="#create" class="rt-landing-home-link-item w-inline-block" data-orbit-trigger="chan">
+          <div class="rt-card-top-row">
+            <div class="rt-text-style-h5 rt-text-color-white" data-i18n="bottomCards.createTitle">立即创作</div>
+            <img src="assets/images/镜头编辑器.png" class="rt-card-top-icon" alt="icon">
+          </div>
+          <div class="rt-card-middle-row">
+            <ul class="bottom-cards__card-list">
+              <li data-i18n="bottomCards.createItem1">创意生产</li>
+              <li data-i18n="bottomCards.createItem2">图片生成</li>
+              <li data-i18n="bottomCards.createItem3">视频生成</li>
+            </ul>
+            <div class="rt-landing-home-visit-arrow">
+              <img alt="Arrow" src="assets/images/0-Arrow.png" loading="lazy"/>
+            </div>
+          </div>
+          <div class="rt-landing-home-img">
+            <img width="352" height="352" alt="立即创作" src="assets/images/4-3.png" loading="lazy" class="rt-desktop-image-full rt-auto-fit rt-radius" data-i18n-alt="bottomCards.create"/>
+          </div>
+          <div class="rt-landing-home-overlay"></div>
+        </a>
+
+        <!-- Card 4: 与光全球 -->
+        <a id="3e7f9ddb-5946-ddf3-c0f3-e3ed6d349419" href="/home-one" target="_blank" class="rt-landing-home-link-item w-inline-block" data-orbit-trigger="hai">
+          <div class="rt-card-top-row">
+            <div class="rt-text-style-h5 rt-text-color-white">与光全球</div>
+            <img src="assets/images/全球.png" class="rt-card-top-icon" alt="icon">
+          </div>
+          <div class="rt-card-middle-row">
+            <ul class="bottom-cards__card-list">
+              <li>AI商业广告制作</li>
+              <li>AI教育培训</li>
+              <li>AI软件研发</li>
+            </ul>
+            <div class="rt-landing-home-visit-arrow">
+              <img  alt="Arrow" src="assets/images/0-Arrow.png" loading="lazy"/>
+            </div>
+          </div>
+          <div class="rt-landing-home-img">
+              <img width="352" height="352" alt="Home Thumbnail" src="https://cdn.prod.website-files.com/67a1b94212047906c9ea55fc/67e67c599933f06fc9b431f5_Home%20One.webp" loading="lazy" srcset="https://cdn.prod.website-files.com/67a1b94212047906c9ea55fc/67e67c599933f06fc9b431f5_Home%2520One-p-500.webp 500w, https://cdn.prod.website-files.com/67a1b94212047906c9ea55fc/67e67c599933f06fc9b431f5_Home%20One.webp 705w" sizes="(max-width: 479px) 100vw, 352px" class="rt-desktop-image-full rt-auto-fit rt-radius"/>
+          </div>
+          <div class="rt-landing-home-overlay"></div>
+        </a>
+
+      </div>
+      
+      <!-- 产学研内容 -->
+      <div class="bottom-cards__info">
+        <div class="bottom-cards__info-image" data-orbit-container>
+          <svg class="bottom-cards__info-svg" viewBox="-20 0 480 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <!-- 定义遮罩，挖空小圈区域 -->
+            <defs>
+              <mask id="ringMask">
+                <!-- 白色区域：显示 -->
+                <rect x="-20" y="0" width="480" height="300" fill="white"/>
+                <!-- 黑色椭圆：隐藏（挖空小圈区域） -->
+                <ellipse transform="translate(220, 150) rotate(7.5) translate(-220, -150)" cx="220" cy="150" rx="80" ry="26" fill="black"/>
+              </mask>
+            </defs>
+            
+            <!-- 小圈（不倾斜，保持水平） -->
+            <ellipse transform="translate(220, 150) rotate(-5) translate(-220, -150)" cx="220" cy="150" rx="80" ry="26" fill="none" stroke="#ff5000" stroke-width="2" opacity="0.3"/>
+            
+            <!-- 整体旋转容器，向左倾斜15度 -->
+            <g transform="translate(220, 150) rotate(-15) translate(-220, -150)"> 
+              <!-- 轨道椭圆（只保留大圈的描边，使用遮罩挖空小圈区域） -->
+              <ellipse cx="220" cy="150" rx="180" ry="60" fill="#ff5000" fill-opacity="0.2" stroke="#ff5000" stroke-width="2" opacity="0.3" mask="url(#ringMask)"/>
+              
+              <!-- 轨道上的四个小点 -->
+              <!-- <circle cx="400" cy="150" r="3" fill="#ff5000" opacity="0.4"/> -->
+              <circle cx="380" cy="178" r="3" fill="#ff5000" opacity="0.4"/>
+              <circle cx="88" cy="190" r="3" fill="#ff5000" opacity="0.4"/>
+              <circle cx="170" cy="92" r="3" fill="#ff5000" opacity="0.4"/>
+            
+              <!-- 圆形节点容器 -->
+              <g data-orbit-group>
+                <!-- 研 - 初始在中心 (最大) Bottom -->
+                <g data-orbit-item="yan" transform="translate(220, 210) scale(1.5)">
+                  <circle r="40" fill="#ff5000"/>
+                  <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="white" font-size="38" font-weight="bold" transform="rotate(15)" data-i18n="orbit.yan">研</text>
+                </g>
+                
+                <!-- 学 - 初始在右侧 Right -->
+                <g data-orbit-item="xue" transform="translate(360, 118) scale(0.7)">
+                  <circle r="40" fill="#ff5000"/>
+                  <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="white" font-size="38" font-weight="bold" transform="rotate(15)" data-i18n="orbit.xue">学</text>
+                </g>
+                
+                <!-- 海 - 初始在顶部 (最小) Top/Back -->
+                <g data-orbit-item="hai" transform="translate(220, 90) scale(0.6)">
+                  <circle r="40" fill="#ff5000"/>
+                  <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="white" font-size="38" font-weight="bold" transform="rotate(15)" data-i18n="orbit.hai">海</text>
+                </g>
+
+                <!-- 产 - 初始在左侧 Left -->
+                <g data-orbit-item="chan" transform="translate(40, 150) scale(1.0)">
+                  <circle r="40" fill="#ff5000"/>
+                  <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="white" font-size="38" font-weight="bold" transform="rotate(15)" data-i18n="orbit.chan">产</text>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="bottom-cards__info-text">
+          <p data-i18n="bottomCards.infoText1">与光同尘旗下产学研一体的文化科技公司，基于十年影视广告行业经验，通过 AIGC 技术赋能创意价值跃迁，重塑商业影视产业。</p>
+          <p data-i18n="bottomCards.infoText2">公司深耕 AI 影像技术研发与商业化应用，自主开发 AI 影视创制平台，构建涵盖影视 IP、商业广告、教育培训、应用软件等全链条智能影像解决方案，推动影视内容产业从 "人力密集型" 向 "高效智能化" 转型。</p>
+        </div>
+      </div>
+  
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__main">
+        <div class="footer__brand">
+          <img src="assets/images/0-logo-b.png" alt="与光同尘" class="footer__logo">
+          
+          <div class="footer__social">
+            <a href="#" class="footer__social-link" aria-label="微博" data-i18n-aria-label="footer.weibo">
+              <img src="assets/images/5-1.png" alt="微博" data-i18n-alt="footer.weibo">
+            </a>
+            <a href="#" class="footer__social-link" aria-label="抖音" data-i18n-aria-label="footer.douyin">
+              <img src="assets/images/5-2.png" alt="抖音" data-i18n-alt="footer.douyin">
+            </a>
+            <a href="#" class="footer__social-link" aria-label="B站" data-i18n-aria-label="footer.bilibili">
+              <img src="assets/images/5-3.png" alt="B站" data-i18n-alt="footer.bilibili">
+            </a>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <div class="footer__column">
+            <h4 class="footer__column-title" data-i18n="footer.aboutYuguang">关于与光</h4>
+            <a href="#" class="footer__link" data-i18n="footer.yuguangVision">与光愿景</a>
+            <a href="#" class="footer__link" data-i18n="footer.yuguangMilestones">与光大事记</a>
+            <a href="#" class="footer__link" data-i18n="footer.socialResponsibility">社会责任</a>
+          </div>
+
+          <div class="footer__column">
+            <h4 class="footer__column-title" data-i18n="footer.contactYuguang">联系与光</h4>
+            <a href="#" class="footer__link" data-i18n="footer.animationCooperation">影视动画合作</a>
+            <a href="#" class="footer__link" data-i18n="footer.commercialCooperation">商业广告合作</a>
+            <a href="#" class="footer__link" data-i18n="footer.educationCooperation">人才教育合作</a>
+            <a href="#" class="footer__link" data-i18n="footer.overseasBusinessCooperation">海外业务合作</a>
+            <a href="#" class="footer__link" data-i18n="footer.becomeSupplier">成为我们的供应商</a>
+            <a href="#" class="footer__link" data-i18n="footer.brandCooperation">品牌合作</a>
+          </div>
+
+          <div class="footer__column">
+            <h4 class="footer__column-title" data-i18n="footer.joinYuguang">加入与光</h4>
+            <a href="#" class="footer__link" data-i18n="footer.yuguangCustomerService">与光客服</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright" data-i18n="footer.copyright">© 2025 与光同尘. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button class="scroll-to-top" data-scroll-to-top aria-label="回到顶部">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 19V5M12 5L5 12M12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <!-- GSAP 库 -->
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  
+  <!-- HLS.js 库 - 用于支持 M3U8 流式播放 -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  
+  <!-- 多语言支持 -->
+  <script src="js/i18n.js"></script>
+  
+  <!-- 主脚本 -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+

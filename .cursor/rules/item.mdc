@@ -1,0 +1,42 @@
+---
+alwaysApply: true
+---
+## 技术栈规范
+- **核心**: 原生 JavaScript + GSAP 动画
+- **样式**: 纯 CSS (使用 CSS Variables)
+- 尽量保证代码简洁，不要额外添加需求
+## 项目结构规范
+project/
+├── index.html
+├── css/
+├── js/
+└── assets/
+├── images/
+└── fonts/
+## 代码风格规范
+
+### HTML
+- 使用语义化标签 (header, main, section, article)
+- 添加必要的 ARIA 属性
+- 使用 data-* 属性存储动画相关数据
+- 缩进：2个空格
+
+### CSS
+- 使用 CSS Variables 定义设计系统
+- 使用 BEM 命名规范
+- 移动优先的响应式设计,宽优先使用vw，宽高比优先使用aspect-ratio，其他高度优先使用vh
+- 动画使用 CSS transforms 和 opacity
+
+### JavaScript
+- 使用 ES6+ 语法 (const/let, 箭头函数, 模板字符串)
+- 添加必要的 JSDoc 注释
+
+## GSAP 动画规范
+
+### 动画模式
+```javascript
+//  推荐 - 使用时间线管理复杂动画
+const tl = gsap.timeline();
+tl.from(element, { duration: 1, x: 100, opacity: 0 });
+//  避免 - 直接使用 to/from
+gsap.to(element, { x: 100 });

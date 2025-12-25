@@ -1,0 +1,1271 @@
+/* ------------------- 修改部分 Start ------------------- */
+/* --- New Group Layouts --- */
+.gallery-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  flex-shrink: 0;
+  position: relative;
+  width: 30vh; /* Fallback */
+}
+
+/* 1. Tall Portrait: 窄高图 (9:16 aspect approx) */
+.gallery-group.group-tall {
+  width: 56vh; 
+}
+.gallery-group.group-tall .case-item {
+  height: 100%;
+}
+
+/* 2. Wide Hero: 宽横图 (16:9 aspect approx) */
+.gallery-group.group-wide {
+  width: 140vh; /* 稍微收敛，避免过长 */
+}
+.gallery-group.group-wide .case-item {
+  height: 100%;
+}
+
+/* 兼容旧的 large */
+.gallery-group.group-large {
+  width: 140vh;
+}
+.gallery-group.group-large .case-item {
+  height: 100%;
+}
+
+
+/* 3. Standard Stack: 上下均分 */
+.gallery-group.group-stack {
+  width: 60vh; 
+}
+.gallery-group.group-stack .case-item {
+  height: 49.5%; /* Gap 1% - 默认均分，可通过heightRatio覆盖 */
+}
+
+/* 4. Uneven Stack: 上大下小 (Golden Ratio) */
+.gallery-group.group-stack-uneven {
+  width: 50vh;
+}
+.gallery-group.group-stack-uneven .case-item:nth-child(1) {
+  height: 61.8%; /* 默认值，可通过heightRatio覆盖 */
+}
+.gallery-group.group-stack-uneven .case-item:nth-child(2) {
+  height: 37.2%; /* 默认值，可通过heightRatio覆盖 */
+}
+
+/* 5. Three Stack: 一列三行 */
+.gallery-group.group-stack-three {
+  width: 55vh;
+}
+.gallery-group.group-stack-three .case-item {
+  height: 32.5%; /* 默认均分，可通过heightRatio覆盖 */
+  overflow: hidden; /* 确保边缘不闪烁 */
+  isolation: isolate; /* 创建新的层叠上下文，防止边缘闪烁 */
+}
+
+/* Common Case Item Styles */
+.case-item {
+  position: relative;
+  width: 100%; 
+  border-radius: 0; /* 直角，撑满 */
+  overflow: hidden;
+  background-color: #1a1a1a;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  user-select: none;
+  backface-visibility: hidden; /* 进一步防止容器层面的闪烁 */
+  transform: translateZ(0); 
+}
+
+/* Hover Effect */
+.case-item:hover {
+  z-index: 2;
+}
+
+/* 导航栏样式 - 参考主站 */
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  background: linear-gradient(to top, transparent 0%,rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.4) 80%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.header__container {
+  margin: 0 auto;
+  padding: 25px 50px; /* More spacing */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.header__logo-img {
+  height: 40px;
+  width: auto;
+}
+
+.header__nav {
+  display: flex;
+  gap: 50px; /* Wider gap */
+  align-items: center;
+}
+
+.header__nav-link {
+  color: #ffffff;
+  font-size: 16px; /* Fixed readable size */
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.header__nav-link:hover {
+  color: #ff5000;
+}
+
+.header__nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ff5000; /* Brand color */
+  transition: width 0.3s ease;
+}
+
+.header__nav-link:hover::after {
+  width: 100%;
+}
+
+.header__menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.header__menu-line {
+  width: 24px;
+  height: 2px;
+  background: #fff; /* Force white */
+  transition: all 0.3s ease;
+}
+
+.header__mobile-nav {
+  display: none;
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  background: rgba(10, 10, 10, 0.98); /* Dark background */
+  backdrop-filter: blur(10px);
+  padding: 20px 40px;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.header__mobile-nav.active {
+  display: flex;
+  max-height: 400px;
+  opacity: 1;
+}
+
+.header__mobile-link {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 10px 0;
+  transition: color 0.3s ease;
+}
+
+.header__mobile-link:hover {
+  color: #aaa;
+}
+
+/* 响应式 */
+@media (max-width: 991px) {
+  .header__nav {
+    display: none;
+  }
+  
+  .header__menu-btn {
+    display: flex;
+  }
+  
+  .header__container {
+    padding: 15px 20px;
+  }
+}
+
+/* 导航栏过渡效果 */
+.navbar-logo-left-container {
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 手风琴内容 */
+.accordion-content {
+  overflow: hidden;
+  height: 0;
+}
+
+.accordion-content.open {
+  height: auto;
+}
+
+/* 手风琴图片动画 */
+.animated-grid-image {
+  transition: transform 0.3s ease;
+}
+
+.accordion-content.open .animated-grid-image {
+  transform: scale(1);
+}
+
+/* 移动端菜单 */
+.nav-menu-wrapper {
+  transition: height 0.3s ease, opacity 0.3s ease;
+}
+
+@media (max-width: 991px) {
+  .nav-menu-wrapper {
+    overflow: hidden;
+    height: 0;
+    opacity: 0;
+  }
+  
+  .nav-menu-wrapper.open {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* Gallery lightbox 效果 */
+.w-lightbox {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.w-lightbox:hover {
+  transform: scale(1.02);
+}
+
+/* ------------------- 动画效果样式 End ------------------- */
+
+:root {
+  --bg-color: #0a0a0a;
+  --text-color: #f0f0f0;
+  --text-secondary: #888;
+  --accent-color: #fff;
+  --font-primary: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  --card-gap: 1vw;
+  --card-width: 25vw;
+  --track-height: 100vh; /* 撑满全屏 */
+  --overlay-bg: rgba(18, 18, 18, 0.85);
+  --transition-smooth: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-primary);
+  /* overflow: hidden;  Removed for scrolling page */
+  /* height: 100vh; Removed for scrolling page */
+  width: 100%;
+  overflow-x: hidden; /* Prevent horizontal scrollbar due to full width sections */
+}
+
+/* Dark Theme Overrides for Webflow Template */
+body, .section, .navbar-logo-left-container, .dropdown-list {
+    background-color: #0a0a0a !important;
+    color: #f0f0f0 !important;
+}
+
+h1, h2, h3, h4, h5, h6, .heading, .nav-link, .footer-link {
+    color: #fff !important;
+}
+
+p, .paragraph, .text-block {
+    color: #ccc !important;
+}
+
+.navbar-logo-left-container {
+    background-color: rgba(10, 10, 10, 0.9) !important;
+}
+
+/* --- Header / Filter --- */
+/* Removed .site-header as we use template navbar */
+
+/* 移入 Main 后的 nav 样式 - 侧边悬浮 */
+.filter-nav {
+  position: absolute; /* Changed from fixed to absolute to stay in section */
+  left: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  pointer-events: auto;
+  background: rgba(20, 20, 20, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 24px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.filter-nav ul {
+  display: flex;
+  flex-direction: column; /* 垂直排列 */
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.filter-item {
+  cursor: pointer;
+  font-size: 14px; /* 稍微减小，侧边不宜过大 */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  transition: color 0.4s ease, opacity 0.4s ease;
+  position: relative;
+  opacity: 0.6;
+  writing-mode: vertical-rl; /* 竖排文字，更有设计感，或者保持横排 */
+  writing-mode: initial; /* 保持横排更易读 */
+  text-align: center;
+}
+
+.filter-item:hover {
+  color: var(--text-color);
+  opacity: 1;
+}
+
+.filter-item.active {
+  color: var(--text-color);
+  opacity: 1;
+}
+
+.filter-item::after {
+  /* 改为左侧指示条 */
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 2px;
+  height: 16px;
+  background-color: var(--text-color);
+  transition: transform 0.4s var(--transition-smooth);
+  transform-origin: center;
+}
+
+.filter-item.active::after {
+  transform: translateY(-50%) scaleY(1);
+}
+
+/* --- Showcase Track --- */
+.showcase-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
+  overflow: hidden;
+  cursor: grab;
+  background: radial-gradient(circle at center, #141414 0%, #0a0a0a 100%); 
+}
+
+.showcase-container:active {
+  cursor: grabbing;
+}
+
+.gallery-track-wrapper {
+  height: 100vh; /* 撑满 */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0; /* 移除内边距，完全撑满 */
+}
+
+.gallery-track {
+  display: flex;
+  height: 100%;
+  gap: var(--card-gap);
+  padding-left: 120px; /* 给左侧 Nav 留出空间 */
+  will-change: transform; 
+}
+
+
+/* 媒体容器 */
+.media-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #000; 
+  transform: translateZ(0); /* 开启硬件加速 */
+  backface-visibility: hidden; /* 防止边缘闪烁 */
+  isolation: isolate; /* 创建新的层叠上下文 */
+  clip-path: inset(0); /* 强制裁剪边缘，比 overflow: hidden 更稳健 */
+  outline: 1px solid transparent; /* 辅助抗锯齿 */
+}
+
+.media-wrapper img, 
+.media-wrapper video {
+  width: 100%; /* 回归 100%，依靠 clip-path 处理边缘 */
+  height: 100%;
+  top: 0;
+  left: 0;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s var(--transition-smooth), opacity 0.5s ease;
+  opacity: 0.8; 
+  position: absolute;
+  backface-visibility: hidden; /* 防止边缘闪烁 */
+  transform: translateZ(0); /* 开启硬件加速 */
+  will-change: transform, opacity; /* 明确告知浏览器这些属性会变 */
+}
+
+/* 一列三行的特殊处理：防止视频播放时边缘闪烁 (已整合到通用样式中) */
+/* 保持选择器占位或完全移除，这里选择清理冗余样式 */
+.gallery-group.group-stack-three .media-wrapper {
+  /* 这里的 clip-path 已经是全局默认了 */
+}
+
+/* 下面这些覆盖也不需要了，因为全局已经是 100% 了 */
+
+.media-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  z-index: 2;
+  /* 继承上方通用的 transition，不要只写 opacity */
+  transition: transform 0.8s var(--transition-smooth), opacity 0.5s ease;
+  will-change: transform, opacity; 
+  backface-visibility: hidden; 
+  transform: translateZ(0);
+}
+
+.case-item:hover .media-wrapper video {
+  opacity: 1;
+  transform: scale(1.08) translateZ(0); /* 视频跟随图片同步放大，消除边缘差异 */
+}
+
+.case-item:hover .media-wrapper img {
+  transform: scale(1.08) translateZ(0); /* 保持硬件加速 */
+}
+
+/* 分类标签 & 客户信息 */
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+  height: 50%;
+  opacity: 1;
+  transition: all 0.5s ease;
+}
+
+.info-main {
+  transform: translateY(10px);
+  transition: transform 0.5s var(--transition-smooth);
+}
+
+.info-main h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.info-main .category-tag {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 4px 10px;
+  border-radius: 100px; /* 胶囊形 */
+  backdrop-filter: blur(4px);
+}
+
+.info-meta {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  display: flex;
+  gap: 15px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s var(--transition-smooth);
+  overflow: hidden;
+  height: 0; /* 默认隐藏不占位 */
+}
+
+.case-item:hover .info-main {
+  transform: translateY(0);
+}
+
+.case-item:hover .info-meta {
+  opacity: 1;
+  transform: translateY(0);
+  height: auto;
+  margin-top: 12px;
+}
+
+.media-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.2); /* 默认叠加一层淡淡的黑，保证文字可读性 */
+  transition: background 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+  backface-visibility: hidden; /* 防止闪烁 */
+  transform: translateZ(0); /* 开启硬件加速 */
+}
+
+.case-item:hover .media-wrapper::after {
+  background: rgba(0,0,0,0); /* Hover 时为了看清视频，移除遮罩？或者保持 */
+}
+
+/* --- Overlay Details (Bottom Left) --- */
+.case-overlay {
+  position: fixed;
+  bottom: 48px;
+  left: 48px;
+  width: 420px;
+  max-width: calc(100vw - 96px);
+  background-color: rgba(20, 20, 20, 0.6); /* 更透明的底色 */
+  backdrop-filter: blur(20px); /* 强模糊 */
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px; /* 更圆润 */
+  padding: 32px;
+  z-index: 200;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  
+  /* 初始隐藏状态 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px) scale(0.95);
+  transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.case-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.overlay-header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 16px;
+}
+
+.case-title {
+  font-size: 2rem; /* 更大的标题 */
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.1;
+  background: linear-gradient(45deg, #fff, #ccc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.case-tags {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  font-family: monospace; /* 增加一点技术感 */
+}
+
+.overlay-body {
+  margin-bottom: 24px;
+}
+
+.case-desc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #d0d0d0;
+  margin-bottom: 20px;
+  max-height: 180px;
+  overflow-y: auto;
+  font-weight: 300;
+}
+
+.case-desc::-webkit-scrollbar {
+  width: 2px;
+}
+.case-desc::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+.case-visuals {
+  display: flex;
+  gap: 12px;
+}
+
+.visual-thumb {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  opacity: 0.6;
+  transition: opacity 0.3s, transform 0.3s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.visual-thumb:hover {
+  opacity: 1;
+  transform: scale(1.05);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.overlay-footer {
+  display: flex;
+  align-items: center;
+}
+
+.btn-view-details {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 100px; /* 胶囊按钮 */
+}
+
+.btn-view-details .arrow {
+  transition: transform 0.3s ease;
+}
+
+.btn-view-details:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.btn-view-details:hover .arrow {
+  transform: translateX(4px);
+}
+
+.btn-close-overlay {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+.btn-close-overlay:hover { 
+  opacity: 1; 
+  background: rgba(255,255,255,0.2);
+  transform: rotate(90deg);
+}
+
+/* --- Modal Iframe --- */
+.modal-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.95); /* 更深的背景 */
+  z-index: 300;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--transition-smooth);
+}
+
+.modal-wrapper.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  width: 94%;
+  height: 90%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(0,0,0,0.8);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.modal-header {
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0a0a0a;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.modal-header h3 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.btn-close-modal {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 20px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+}
+
+.btn-close-modal:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* ------------------- New Section Styles Start ------------------- */
+
+/* Topics Layout */
+.topics-container {
+  padding-bottom: 0;
+}
+
+
+.topic-header {
+  margin-bottom: 50px;
+}
+
+.large-heading {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-top: 10px;
+  background: linear-gradient(to right, #fff, #888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+/* Awards Parallax - Chaotic Layout */
+.awards-parallax-grid {
+  display: block;
+  position: relative;
+  height: 600px; /* Fixed height for scattered layout */
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.parallax-item {
+  position: absolute;
+  padding: 40px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: auto;
+  min-width: 200px;
+  border-radius: 8px;
+  will-change: transform, opacity; /* Optimize for animation */
+}
+
+/* Chaotic Positioning */
+.parallax-item:nth-child(1) {
+  top: 10%;
+  left: 5%;
+}
+
+.parallax-item:nth-child(2) {
+  top: 20%;
+  right: 5%;
+}
+
+.parallax-item:nth-child(3) {
+  bottom: 15%;
+  left: 15%;
+}
+
+.parallax-item:nth-child(4) {
+  bottom: 25%;
+  right: 20%;
+}
+
+@media (max-width: 768px) {
+  .awards-parallax-grid {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .parallax-item {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100%;
+  }
+}
+
+.parallax-item .stat {
+  font-size: 5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.parallax-item .grey-text {
+  font-size: 1rem;
+  color: #888;
+}
+
+/* Quality Grid */
+.quality-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+}
+
+@media (max-width: 768px) {
+  .quality-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quality-card {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.quality-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.quality-card:hover .quality-bg {
+  transform: scale(1.1);
+}
+
+.quality-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 40px;
+}
+
+.quality-content h4 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.quality-content p {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Sharing List */
+.sharing-list {
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.sharing-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 35px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-decoration: none;
+  color: var(--text-color);
+  transition: padding 0.3s ease, background 0.3s ease;
+  position: relative;
+}
+
+.sharing-item:hover {
+  padding-left: 30px;
+  padding-right: 20px;
+  background: rgba(255,255,255,0.02);
+}
+
+.sharing-item .title {
+  font-size: 1.8rem;
+  font-weight: 500;
+  flex: 1;
+  margin: 0 60px;
+}
+
+.sharing-item .date {
+  color: var(--text-secondary);
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.sharing-item .arrow {
+  font-size: 1.5rem;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.3s ease;
+}
+
+.sharing-item:hover .arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Clients Marquee */
+.clients-section {
+  padding: 120px 0;
+  background: #0d0d0d;
+}
+
+.clients-marquee-wrapper {
+  overflow: hidden;
+  position: relative;
+  padding: 60px 0;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.clients-grid {
+  display: flex;
+  gap: 80px;
+  width: max-content;
+  /* Will animate using GSAP */
+}
+
+.client-logo img {
+  height: 50px;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+  filter: grayscale(100%);
+}
+
+.client-logo img:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+/* Team Section */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 60px;
+}
+
+@media (max-width: 991px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.team-card {
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+}
+
+.team-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 3/4;
+}
+
+.team-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-img {
+  transform: scale(1.1);
+}
+
+.team-info {
+  padding: 20px;
+}
+
+.team-info h4 {
+  font-size: 1.4rem;
+  margin-bottom: 5px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.team-info p {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.team-desc {
+  font-size: 0.9rem;
+  color: #999;
+  line-height: 1.6;
+}
+
+
+
+/* ------------------- Awards Redesign Start ------------------- */
+.awards-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.awards-bg-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.awards-bg-layer .year-text {
+  font-size: 35vw; /* Massive */
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(212, 175, 55, 0.15); /* Gold outline */
+  opacity: 0; /* Start hidden for animation */
+  transform: scale(0.8);
+  font-family: var(--font-primary);
+  white-space: nowrap;
+  letter-spacing: -1vw;
+}
+
+.award-showcase-container {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.award-card-highlight {
+  background: rgba(20, 20, 20, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  padding: 60px 80px;
+  border-radius: 24px;
+  text-align: center;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  transform: translateY(60px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.award-card-highlight:hover {
+  border-color: rgba(255, 215, 0, 0.5);
+  background: rgba(30, 30, 30, 0.6);
+  transform: translateY(50px); /* Slight hover lift */
+  box-shadow: 0 40px 100px rgba(212, 175, 55, 0.1);
+}
+
+.award-medal-icon {
+  font-size: 5rem;
+  margin-bottom: 30px;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.4));
+  animation: floatMedal 3s ease-in-out infinite;
+}
+
+@keyframes floatMedal {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.award-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+.award-result {
+  font-size: 6rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffd700 0%, #f7931e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 30px;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-shadow: 0 10px 30px rgba(255, 80, 0, 0.2);
+}
+
+.award-case {
+  font-size: 1.4rem;
+  color: #e0e0e0;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+.award-case .label {
+  color: #888;
+  margin-right: 10px;
+  font-weight: 400;
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+.award-meta {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  color: #999;
+  font-size: 1rem;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 30px;
+}
+
+.award-meta span {
+  position: relative;
+}
+
+.award-meta span:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 14px;
+  background: rgba(255,255,255,0.2);
+}
+
+@media (max-width: 768px) {
+  .awards-wrapper {
+    min-height: auto;
+    padding: 60px 0;
+  }
+  
+  .awards-bg-layer .year-text {
+    font-size: 40vw;
+  }
+  
+  .award-card-highlight {
+    padding: 40px 20px;
+  }
+  
+  .award-title {
+    font-size: 1.5rem;
+  }
+  
+  .award-result {
+    font-size: 4rem;
+  }
+  
+  .award-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .award-meta span:not(:last-child)::after {
+    display: none;
+  }
+}
+/* ------------------- Awards Redesign End ------------------- */
+

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式世界地图 - D3.js</title>
+    <script src="lib/d3.v7.min.js"></script>
+    <script src="lib/topojson.v3.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: transparent;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .country {
+            fill: #303030;
+            stroke: #303030;
+            stroke-width: 0.3px;
+            cursor: pointer;
+            transition: fill 0.2s ease;
+        }
+
+        .country:hover {
+            fill: rgba(255, 255, 255, 0.1);
+        }
+
+
+        .china {
+            fill: #ff5001;
+            transition: fill 1.5s ease;
+        }
+
+        .china:hover {
+            fill: rgba(234, 120, 67, 1);
+        }
+
+        .china.highlighted {
+            fill: #4a4a4a;
+        }
+
+        .red {
+            fill: #ff5001;
+            transition: fill 1.5s ease;
+        }
+
+        .red:hover {
+            fill: rgba(234, 120, 67, 1);
+        }
+
+        .red.highlighted {
+            fill: #4a4a4a;
+        }
+
+        .province { 
+            fill: #303030;
+            stroke: #1e1e1e;
+            stroke-width: 0.3px;
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.5s ease, fill 0.2s ease, stroke 0.2s ease;
+        }
+
+        .province.highlighted {
+            fill: #ff5001;
+        }
+
+        .city-label {
+            fill: white;
+            font-family: 'Arial', sans-serif;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .city-label.large {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .city-label.medium {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .city-label.small {
+            font-size: 10px;
+            font-weight: 400;
+        }
+
+        .city-dot {
+            fill: none;
+            stroke: white;
+            stroke-width: 0.5px;
+            r: 1;
+            pointer-events: none;
+        }
+
+        .tooltip, .tooltip-province {
+            position: absolute;
+            background: transparent;
+            padding: 0;
+            pointer-events: none;
+            opacity: 0;
+            font-size: 14px;
+            z-index: 1000;
+            min-width: 200px;
+        }
+
+        .tooltip-header {
+            background: transparent;
+            padding: 0;
+            display: flex;
+            align-items: stretch;
+        }
+
+        .tooltip-header-gray {
+            background: transparent;
+            flex: 1;
+            height: 30px;
+        }
+
+        .tooltip-header-orange {
+            background: #ff5000;
+            padding: 2px 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tooltip-content {
+            padding: 14px 16px;
+            background: white;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .tooltip-content.address {
+            font-size: 10px;
+        }
+
+        .tooltip-content.address .address-chinese {
+            text-align: right;
+        }
+
+        .tooltip-header-orange img {
+            height: auto;
+            max-height: 30px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .tooltip-header-orange .text-thin {
+            font-weight: 300;
+        }
+
+        .timeline {
+            position: absolute;
+            left: 4rem;
+            top: 40%;
+            transform: translateY(-50%);
+            z-index: 998;
+        }
+
+        .timeline-container {
+            background: #313131;
+            border-radius: 20px;
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timeline-line {
+            width: 2px;
+            height: 400px;
+            background: linear-gradient(to bottom, transparent 0%, #a4a4a4 5%, #a4a4a4 95%, transparent 100%);
+            position: relative;
+        }
+
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: white;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-dot:hover {
+            transform: translateX(-50%) scale(1.3);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+
+        .timeline-dot.active {
+            width: 16px;
+            height: 16px;
+            background: #ff5001;
+            box-shadow: 0 2px 8px rgba(255, 80, 1, 0.4);
+        }
+
+        .timeline-year-label {
+            position: absolute;
+            left: 70px;
+            font-size: 48px;
+            font-weight: bold;
+            color: #ff5001;
+            letter-spacing: 2px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .timeline-dot:nth-child(1) {
+            top: 10%;
+        }
+
+        .timeline-dot:nth-child(2) {
+            top: 26%;
+        }
+
+        .timeline-dot:nth-child(3) {
+            top: 42%;
+        }
+
+        .timeline-dot:nth-child(4) {
+            top: 58%;
+        }
+
+        .timeline-dot:nth-child(5) {
+            top: 74%;
+        }
+
+        .timeline-dot:nth-child(6) {
+            top: 90%;
+        }
+
+
+        .loading {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div id="map">
+        <div class="loading">正在加载地图数据...</div>
+    </div>
+    <div class="timeline">
+        <div class="timeline-container">
+            <div class="timeline-line">
+                <div class="timeline-dot" data-year="2015"></div>
+                <div class="timeline-dot" data-year="2018"></div>
+                <div class="timeline-dot" data-year="2021"></div>
+                <div class="timeline-dot" data-year="2023"></div>
+                <div class="timeline-dot" data-year="2024"></div>
+                <div class="timeline-dot active" data-year="2025"></div>
+            </div>
+        </div>
+        <div class="timeline-year-label" id="yearLabel" style="opacity: 1;">2025</div>
+    </div>
+    <div class="tooltip"></div>
+    <div class="tooltip-province"></div>
+
+    <script>
+        // ==================== 配置参数 ====================
+        const mapElement = document.getElementById('map');
+        const width = mapElement.clientWidth;
+        const height = mapElement.clientHeight;
+        
+        // 动画时长常量
+        const ZOOM_DURATION = 1500;
+        const FADE_DURATION = 600;
+        const FADE_IN_DURATION_LONG = 1000;
+        
+        const highlightedCountryIds = ['840', '704'];
+        const highlightedCountryNames = ['United States of America', 'Vietnam'];
+        const highlightedProvinces = ['四川', '湖南', '广西', '广东', '上海', '浙江', '江苏'];
+        
+        const cities = [
+            { name: '上海', lon: 121.47, lat: 31.23, size: 'small', offsetX: 8, offsetY: -8 },
+            { name: '杭州', lon: 120.19, lat: 30.26, size: 'large', offsetX: 8, offsetY: 8 },
+            { name: '北京', lon: 116.40, lat: 39.90, size: 'medium', offsetX: 8, offsetY: -8 },
+            { name: '长沙', lon: 112.94, lat: 28.19, size: 'medium', offsetX: -8, offsetY: -8 },
+            { name: '成都', lon: 104.06, lat: 30.67, size: 'medium', offsetX: -8, offsetY: -8 },
+            { name: '南宁', lon: 108.33, lat: 22.84, size: 'medium', offsetX: -5, offsetY: -4 },
+            { name: '深圳', lon: 114.07, lat: 22.62, size: 'small', offsetX: 8, offsetY: 12 },
+            { name: '香港', lon: 114.17, lat: 22.28, size: 'small', offsetX: 6, offsetY: -4 },
+            { name: '胡志明市', lon: 106.63, lat: 10.82, size: 'small', offsetX: 8, offsetY: 0 },
+            { name: '洛杉矶', lon: -118.24, lat: 35.05, size: 'medium', offsetX: 8, offsetY: -8 }
+        ];
+
+        // ==================== 初始化SVG和投影 ====================
+        const svg = d3.select('#map')
+            .html('')
+            .append('svg')
+            .attr('width', width)
+            .attr('height', height);
+        
+        const g = svg.append('g').style('will-change', 'transform');
+        
+        const projection = d3.geoMercator()
+            .scale(width / 6)
+            .center([0, 30])
+            .translate([width / 2, height / 2]);
+        
+        const path = d3.geoPath().projection(projection);
+        const tooltip = d3.select('.tooltip');
+        const tooltipProvince = d3.select('.tooltip-province');
+
+        // ==================== 缩放功能 ====================
+        const zoom = d3.zoom()
+            .scaleExtent([0.5, 15])
+            .filter(event => {
+                // 禁用滚轮和拖拽
+                return event.type !== 'wheel' && 
+                       event.type !== 'mousedown' && 
+                       event.type !== 'touchstart';
+            })
+            .on('zoom', event => g.attr('transform', event.transform));
+        
+        svg.call(zoom);
+
+        // ==================== 工具函数 ====================
+        const isChinaRegion = (d) => {
+            const chinaIds = ['156', '158', '344'];
+            const chinaNames = ['China', 'Taiwan'];
+            return chinaIds.includes(d.id) || chinaNames.includes(d.properties?.name);
+        };
+
+        const isHighlightedRegion = (d) => {
+            if (!d) return false;
+            const id = String(d.id || '');
+            const name = d.properties?.name || '';
+            return highlightedCountryIds.includes(id) || 
+                   highlightedCountryNames.some(n => name.includes(n));
+        };
+
+        const isProvinceHighlighted = (provinceName) => {
+            return provinceName && highlightedProvinces.some(name => provinceName.includes(name));
+        };
+
+        const shouldProvinceBeHighlighted = (provinceName, year) => {
+            // 2021年高亮上海和浙江
+            if (['2021', '2023', '2024'].includes(year)) {
+                return provinceName && (provinceName.includes('浙江') || provinceName.includes('上海'));
+            }
+            // 2015, 2018, 2023, 2024 都只高亮浙江（和 2018 一致）
+            if (['2015', '2018'].includes(year)) {
+                return provinceName && provinceName.includes('浙江');
+            }
+            return isProvinceHighlighted(provinceName);
+        };
+
+        const toggleInteraction = (enable) => {
+            g.selectAll('.country').style('pointer-events', enable ? 'auto' : 'none');
+            g.selectAll('.province').style('pointer-events', !enable ? 'auto' : 'none');
+        };
+
+        const zoomToRegion = (d, duration = ZOOM_DURATION, customScale = null, onStart = null, onEnd = null) => {
+            const bounds = path.bounds(d);
+            const dx = bounds[1][0] - bounds[0][0];
+            const dy = bounds[1][1] - bounds[0][1];
+            const x = (bounds[0][0] + bounds[1][0]) / 2;
+            const y = (bounds[0][1] + bounds[1][1]) / 2;
+            const scale = customScale !== null ? customScale : Math.min(8, 0.9 / Math.max(dx / width, dy / height));
+            const translate = [width * 2/3 - scale * x, height / 2 - scale * y];
+            
+            toggleInteraction(false);
+            svg.transition()
+                .duration(duration)
+                .ease(d3.easeCubicInOut)
+                .on('start', () => {
+                    g.style('shape-rendering', 'optimizeSpeed');
+                    if (onStart) onStart();
+                })
+                .on('end', () => {
+                    if (onEnd) onEnd();
+                })
+                .call(zoom.transform, d3.zoomIdentity.translate(translate[0], translate[1]).scale(scale));
+        };
+
+        const showTooltip = (event, title, content, d = null, offsetX = 0, offsetY = 0) => {
+            let left, top;
+            
+            if (d) {
+                // 根据国家坐标计算 tooltip 位置（右上角）
+                const bounds = path.bounds(d);
+                // 右上角坐标：bounds[1][0] 是右边界，bounds[0][1] 是上边界
+                const x = bounds[1][0];
+                const y = bounds[0][1];
+                
+                // 应用当前的 zoom transform
+                const currentTransform = d3.zoomTransform(svg.node());
+                const transformed = currentTransform ? currentTransform.apply([x, y]) : [x, y];
+                
+                // 转换为页面坐标
+                const svgNode = svg.node();
+                if (svgNode) {
+                    const svgRect = svgNode.getBoundingClientRect();
+                    left = svgRect.left + transformed[0] + offsetX;
+                    top = svgRect.top + transformed[1] + offsetY;
+                } else {
+                    left = transformed[0] + offsetX;
+                    top = transformed[1] + offsetY;
+                }
+            } else {
+                // 默认使用鼠标位置
+                left = event.pageX - 200;
+                top = event.pageY + 20;
+            }
+            
+            // 判断 content 是否是地址内容（包含"杭州 |"）
+            const isAddress = content && content.includes('杭州 |');
+            const contentClass = isAddress ? 'tooltip-content address' : 'tooltip-content';
+            
+            tooltip
+                .style('opacity', 1)
+                .html(`
+                    <div class="tooltip-header">
+                        <div class="tooltip-header-gray"></div>
+                        <div class="tooltip-header-orange">${title}</div>
+                    </div>
+                    <div class="${contentClass}">${content}</div>
+                `)
+                .style('left', left + 'px')
+                .style('top', top + 'px');
+        };
+
+        const hideTooltip = () => {
+            tooltip.style('opacity', 0);
+        };
+
+        // 省份 tooltip 配置数据
+        const provinceTooltipConfig = {
+            '2015': {
+                offsetX: -410,
+                offsetY: -20,
+                title: '公司创立',
+                content: '创立与光同尘影视后期公司',
+                useAddressClass: false
+            },
+            '2018': {
+                offsetX: -410,
+                offsetY: -20,
+                title: '产业转型',
+                content: '从影视后期转向创制一体影视全链路',
+                useAddressClass: false
+            },
+            '2021': {
+                offsetX: -400,
+                offsetY: -20,
+                title: '产业升级',
+                content: '成立与光同尘(上海)整合营销全案公司',
+                useAddressClass: false
+            },
+            '2023': {
+                offsetX: -410,
+                offsetY: -20,
+                title: '产业创新',
+                content: '成立与光同尘(杭州)文化科技公司<br>确立产学研一体商业布局',
+                useAddressClass: false
+            },
+            '2024': {
+                offsetX: -410,
+                offsetY: -20,
+                title: '产业革命',
+                content: '构建AI商业定制、软件研发、IP动画、教育<br>培训、企业实战、海外业务六大业务板块',
+                useAddressClass: false
+            },
+            '2025': {
+                offsetX: -460,
+                offsetY: -40,
+                title: '<img src="data/0-logo.png" style="height: 20px;"><span class="text-thin">杭州总部</span>',
+                content: '<div class="address-chinese">杭州 | 西湖区西园八路西投云城犀谷5B</div><div>HANGZHOU | 5B, Xitou Yuncheng Xigu, Xiyuan 8th Road, Xihu District</div>',
+                useAddressClass: true
+            }
+        };
+
+        // 生成tooltip HTML内容
+        const getTooltipHTML = (title, content, useAddressClass) => {
+            return `
+                <div class="tooltip-header">
+                    <div class="tooltip-header-gray"></div>
+                    <div class="tooltip-header-orange">${title}</div>
+                </div>
+                <div class="tooltip-content ${useAddressClass ? 'address' : ''}">${content}</div>
+            `;
+        };
+
+        // 计算tooltip位置
+        const calculateTooltipPosition = (d, offsetX, offsetY) => {
+            const bounds = path.bounds(d);
+            const x = bounds[1][0];
+            const y = bounds[0][1];
+            
+            const currentTransform = d3.zoomTransform(svg.node());
+            const transformed = currentTransform ? currentTransform.apply([x, y]) : [x, y];
+            
+            const svgNode = svg.node();
+            if (svgNode) {
+                const svgRect = svgNode.getBoundingClientRect();
+                return {
+                    left: svgRect.left + transformed[0] + offsetX,
+                    top: svgRect.top + transformed[1] + offsetY
+                };
+            }
+            return {
+                left: transformed[0] + offsetX,
+                top: transformed[1] + offsetY
+            };
+        };
+
+        // 更新tooltip内容和位置
+        const updateTooltipContent = (left, top, html) => {
+            tooltipProvince
+                .style('left', left + 'px')
+                .style('top', top + 'px')
+                .html(html);
+        };
+
+        // 淡入动画
+        const fadeInTooltip = (duration = FADE_DURATION) => {
+            tooltipProvince
+                .interrupt()
+                .style('opacity', 0)
+                .transition()
+                .duration(duration)
+                .ease(d3.easeCubicInOut)
+                .style('opacity', 1);
+        };
+
+        // 显示省份的常亮 tooltip（使用独立的 tooltip 元素）
+        // animate: true 表示淡入淡出动画，'fadeInOnly' 表示只淡入（淡出已在缩放开始时完成）
+        const showProvinceTooltip = (d, year = '2025', animate = false) => {
+            if (!d) return;
+            
+            const config = provinceTooltipConfig[year] || provinceTooltipConfig['2025'];
+            const { offsetX, offsetY, title, content, useAddressClass } = config;
+            const position = calculateTooltipPosition(d, offsetX, offsetY);
+            const html = getTooltipHTML(title, content, useAddressClass);
+            
+            if (animate === 'fadeInOnly') {
+                // 只淡入模式（淡出已在缩放开始时完成）
+                updateTooltipContent(position.left, position.top, html);
+                fadeInTooltip(FADE_DURATION);
+            } else if (animate) {
+                // 检查当前是否可见
+                const node = tooltipProvince.node();
+                const currentOpacity = node ? parseFloat(window.getComputedStyle(node).opacity) || 0 : 0;
+                
+                if (currentOpacity > 0.1) {
+                    // 先淡出，再更新位置和内容，最后淡入
+                    tooltipProvince
+                        .interrupt()
+                        .transition()
+                        .duration(FADE_DURATION)
+                        .ease(d3.easeCubicInOut)
+                        .style('opacity', 0)
+                        .on('end', () => {
+                            updateTooltipContent(position.left, position.top, html);
+                            fadeInTooltip(FADE_DURATION);
+                        });
+                } else {
+                    // 如果当前不可见，直接更新位置、内容并淡入
+                    updateTooltipContent(position.left, position.top, html);
+                    fadeInTooltip(FADE_IN_DURATION_LONG);
+                }
+            } else {
+                // 不使用动画，直接更新位置、内容和显示
+                updateTooltipContent(position.left, position.top, html);
+                tooltipProvince.interrupt().style('opacity', 1);
+            }
+        };
+
+        const hideProvinceTooltip = () => {
+            tooltipProvince.style('opacity', 0);
+        };
+
+        // 淡出tooltip（与缩放动画同步）
+        const fadeOutProvinceTooltip = (duration = ZOOM_DURATION) => {
+            const node = tooltipProvince.node();
+            const currentOpacity = node ? parseFloat(window.getComputedStyle(node).opacity) || 0 : 0;
+            
+            if (currentOpacity > 0.1) {
+                tooltipProvince
+                    .interrupt()
+                    .transition()
+                    .duration(duration)
+                    .ease(d3.easeCubicInOut)
+                    .style('opacity', 0);
+            }
+        };
+
+        // 显示省份的常亮 tooltip（如果需要）
+        // animate: true 表示淡入淡出动画，'fadeInOnly' 表示只淡入（淡出已在缩放开始时完成）
+        const showProvinceTooltipIfNeeded = (year, animate = false) => {
+            let firstHighlightedProvince = null;
+            let priorityProvince = null; // 优先显示的省份（如2021年的上海）
+            
+            g.selectAll('path.province').each(function(d) {
+                const provinceName = d.properties.name;
+                if (shouldProvinceBeHighlighted(provinceName, year)) {
+                    // 2021年优先选择上海
+                    if (year === '2021' && provinceName && provinceName.includes('上海')) {
+                        priorityProvince = d;
+                    } else if (!firstHighlightedProvince) {
+                        firstHighlightedProvince = d;
+                    }
+                }
+            });
+            
+            const provinceToShow = priorityProvince || firstHighlightedProvince;
+            if (provinceToShow) {
+                showProvinceTooltip(provinceToShow, year, animate);
+                return true;
+            } else {
+                hideProvinceTooltip();
+                return false;
+            }
+        };
+
+        const reverseProvinceCoordinates = (feature) => {
+            const reversed = JSON.parse(JSON.stringify(feature));
+            const { type, coordinates } = reversed.geometry;
+            
+            if (type === 'Polygon') {
+                reversed.geometry.coordinates = coordinates.map(ring => [...ring].reverse());
+            } else if (type === 'MultiPolygon') {
+                reversed.geometry.coordinates = coordinates.map(polygon => 
+                    polygon.map(ring => [...ring].reverse())
+                );
+            }
+            return reversed;
+        };
+
+        // 城市组将在绘制完地图后创建，确保显示在最上层
+        let cityGroup;
+
+        // ==================== 省份高亮更新 ====================
+        const updateProvinceHighlight = (year, animate = false) => {
+            g.selectAll('path.province').each(function(d) {
+                const provinceName = d.properties.name;
+                const shouldHighlight = shouldProvinceBeHighlighted(provinceName, year);
+                d3.select(this)
+                    .attr('class', shouldHighlight ? 'province highlighted' : 'province')
+                    .style('fill', shouldHighlight ? '#ff5001' : '#303030');
+            });
+            
+            // 显示省份 tooltip（如果需要，支持动画）
+            showProvinceTooltipIfNeeded(year, animate);
+        };
+
+        // ==================== 城市显示更新 ====================
+        const getCityPosition = (city) => {
+            const pos = projection([city.lon, city.lat]);
+            return pos ? { x: pos[0], y: pos[1] } : { x: 0, y: 0 };
+        };
+
+        const getHangzhouConfig = (year) => {
+            const hangzhou = cities.find(c => c.name === '杭州');
+            if (year !== '2025') {
+                return { size: '', fontSize: '3px', offsetX: 0, offsetY: 4 };
+            }
+            return { 
+                size: hangzhou ? hangzhou.size : 'large', 
+                fontSize: null, 
+                offsetX: hangzhou ? hangzhou.offsetX : 8, 
+                offsetY: hangzhou ? hangzhou.offsetY : 8 
+            };
+        };
+
+        const updateCityLabel = (label, city, year, animate = false) => {
+            const pos = getCityPosition(city);
+            const isHangzhou = city.name === '杭州';
+            const isShanghai = city.name === '上海';
+            
+            let config;
+            if (isHangzhou) {
+                config = getHangzhouConfig(year);
+            } else if (isShanghai && ['2021', '2023', '2024'].includes(year)) {
+                // 2021年时，上海使用和杭州相同的配置
+                config = getHangzhouConfig(year);
+            } else {
+                config = { 
+                    size: city.size, 
+                    fontSize: null, 
+                    offsetX: city.offsetX || 5, 
+                    offsetY: city.offsetY || 5 
+                };
+            }
+            
+            const selection = d3.select(label);
+            const className = config.size ? `city-label ${config.size}` : 'city-label';
+            
+            if (animate && isHangzhou) {
+                selection
+                    .transition()
+                    .duration(ZOOM_DURATION)
+                    .ease(d3.easeCubicInOut)
+                    .attr('class', className)
+                    .style('font-size', config.fontSize)
+                    .attr('x', pos.x + config.offsetX)
+                    .attr('y', pos.y + config.offsetY);
+            } else {
+                selection
+                    .attr('class', className)
+                    .style('font-size', config.fontSize)
+                    .attr('x', pos.x + config.offsetX)
+                    .attr('y', pos.y + config.offsetY)
+                    .text(city.name);
+            }
+        };
+
+        const updateHangzhouLabel = (year, animate = false) => {
+            const hangzhou = cities.find(c => c.name === '杭州');
+            if (!hangzhou) return;
+            
+            const cityDots = cityGroup.selectAll('circle.city-dot')
+                .data([hangzhou], d => d.name);
+            
+            cityDots.exit().remove();
+            const cityDotsEnter = cityDots.enter()
+                .append('circle')
+                .attr('class', 'city-dot');
+            
+            cityDotsEnter.merge(cityDots).each(function(d) {
+                const pos = getCityPosition(d);
+                d3.select(this)
+                    .attr('cx', pos.x)
+                    .attr('cy', pos.y);
+            });
+            
+            const cityLabels = cityGroup.selectAll('text.city-label')
+                .data([hangzhou], d => d.name);
+            
+            cityLabels.exit().remove();
+            const cityLabelsEnter = cityLabels.enter()
+                .append('text')
+                .attr('class', d => `city-label ${d.size}`);
+            
+            cityLabelsEnter.merge(cityLabels).each(function(d) {
+                updateCityLabel(this, d, year, animate);
+            });
+        };
+
+        const updateOtherCities = (year) => {
+            const otherCities = cities.filter(city => city.name !== '杭州');
+            
+            // 为每个其他城市创建或更新点和标签
+            otherCities.forEach(city => {
+                // 更新或创建点
+                let cityDot = cityGroup.selectAll('circle.city-dot')
+                    .filter(function() {
+                        const d = d3.select(this).datum();
+                        return d && d.name === city.name;
+                    });
+                
+                if (cityDot.empty()) {
+                    cityDot = cityGroup.append('circle')
+                        .attr('class', 'city-dot')
+                        .datum(city);
+                }
+                
+                const pos = getCityPosition(city);
+                cityDot
+                    .attr('cx', pos.x)
+                    .attr('cy', pos.y);
+                
+                // 更新或创建标签
+                let cityLabel = cityGroup.selectAll('text.city-label')
+                    .filter(function() {
+                        const d = d3.select(this).datum();
+                        return d && d.name === city.name;
+                    });
+                
+                if (cityLabel.empty()) {
+                    cityLabel = cityGroup.append('text')
+                        .attr('class', `city-label ${city.size}`)
+                        .datum(city);
+                }
+                
+                updateCityLabel(cityLabel.node(), city, year, false);
+            });
+        };
+
+        const updateCitiesDisplay = (year, animate = false) => {
+            // 2021年显示上海和杭州，其他非2025年的年份（2015, 2018, 2023, 2024）只显示杭州
+            let citiesToShow;
+            if (year === '2025') {
+                citiesToShow = cities;
+            } else if (['2021', '2023', '2024'].includes(year)) {
+                citiesToShow = cities.filter(city => city.name === '杭州' || city.name === '上海');
+            } else {
+                citiesToShow = cities.filter(city => city.name === '杭州');
+            }
+            
+            // 更新城市点
+            const cityDots = cityGroup.selectAll('circle.city-dot')
+                .data(citiesToShow, d => d.name);
+            
+            cityDots.exit().remove();
+            
+            const cityDotsEnter = cityDots.enter()
+                .append('circle')
+                .attr('class', 'city-dot');
+            
+            cityDotsEnter.merge(cityDots).each(function(d) {
+                const pos = getCityPosition(d);
+                d3.select(this)
+                    .attr('cx', pos.x)
+                    .attr('cy', pos.y);
+            });
+            
+            // 更新城市标签
+            const cityLabels = cityGroup.selectAll('text.city-label')
+                .data(citiesToShow, d => d.name);
+            
+            cityLabels.exit().remove();
+            
+            const cityLabelsEnter = cityLabels.enter()
+                .append('text')
+                .attr('class', d => `city-label ${d.size}`);
+            
+            cityLabelsEnter.merge(cityLabels).each(function(d) {
+                updateCityLabel(this, d, year, animate);
+            });
+        };
+
+        // ==================== 加载地图数据 ====================
+        Promise.all([
+            d3.json('./data/countries-110m.json'),
+            d3.json('./data/china-provinces.json')
+        ]).then(([world, chinaProvinces]) => {
+            const countries = topojson.feature(world, world.objects.countries);
+            const filteredCountries = countries.features.filter(d => {
+                const name = d.properties.name || '';
+                return name !== 'Antarctica' && !isChinaRegion(d);
+            });
+            
+            // 绘制国家
+            g.selectAll('path.country')
+                .data(filteredCountries)
+                .enter()
+                .append('path')
+                .attr('class', d => isHighlightedRegion(d) ? 'country red' : 'country')
+                .attr('d', path)
+                .on('mouseover', (event, d) => {
+                    if (isHighlightedRegion(d)) {
+                        if(d.id === '840') {
+                            // 显示美国的 tooltip，临时覆盖省份 tooltip
+                            showTooltip(event, '产业转型', '从影视后期转向创制一体影<br>视全链路', d, -105, 40);
+                        }
+                    }
+                })
+                .on('mouseout', () => {
+                    // 只隐藏美国的 tooltip，不影响省份 tooltip
+                    hideTooltip();
+                });
+
+            // 处理省份数据（反转坐标以修正内外颠倒）
+            const provinceFeatures = chinaProvinces.features.map(reverseProvinceCoordinates);
+            
+            // 绘制省份
+            g.selectAll('path.province')
+                .data(provinceFeatures)
+                .enter()
+                .append('path')
+                .attr('class', d => {
+                    const provinceName = d.properties.name;
+                    return isProvinceHighlighted(provinceName) ? 'province highlighted' : 'province';
+                })
+                .attr('d', path)
+                .style('cursor', 'pointer')
+                .on('mouseover', (event, d) => {
+                    const provinceName = d.properties.name;
+                    const shouldHighlight = shouldProvinceBeHighlighted(provinceName, currentYear);
+                    
+                    if (shouldHighlight) {
+                        d3.select(event.currentTarget)
+                            .style('fill', 'rgba(255, 107, 53, 0.2)')
+                            .style('stroke', '#1e1e1e')
+                            .style('stroke-width', '0.3px');
+                    }
+                })
+                .on('mouseout', (event, d) => {
+                    const provinceName = d.properties.name;
+                    const shouldHighlight = shouldProvinceBeHighlighted(provinceName, currentYear);
+                    d3.select(event.currentTarget)
+                        .style('fill', shouldHighlight ? '#ff5001' : '#303030')
+                        .style('stroke', '#1e1e1e')
+                        .style('stroke-width', '0.3px');
+                });
+
+            // 在绘制完地图后创建城市组，确保显示在最上层
+            cityGroup = g.append('g').attr('class', 'cities');
+            updateCitiesDisplay('2025');
+
+            // ==================== 时间轴处理 ====================
+            const chinaData = filteredCountries.find(d => 
+                d.id === '156' || d.properties.name === 'China'
+            );
+            
+            let currentYear = '2025';
+            const timelineDots = document.querySelectorAll('.timeline-dot');
+            const yearLabel = document.getElementById('yearLabel');
+            const timelineContainer = document.querySelector('.timeline-container');
+
+            const updateYearLabelPosition = (dotIndex) => {
+                const dot = timelineDots[dotIndex];
+                const dotRect = dot.getBoundingClientRect();
+                const timelineRect = document.querySelector('.timeline').getBoundingClientRect();
+                const topOffset = dotRect.top - timelineRect.top + dotRect.height / 2 - 24;
+                yearLabel.style.top = topOffset + 'px';
+            };
+
+            const clearCountryHighlights = () => {
+                g.selectAll('.country.red').attr('class', 'country');
+            };
+
+            const clearProvinceHighlights = () => {
+                g.selectAll('path.province')
+                    .attr('class', 'province')
+                    .style('fill', '#303030');
+            };
+
+            const applyCountryHighlights = () => {
+                g.selectAll('path.country')
+                    .filter(d => isHighlightedRegion(d))
+                    .attr('class', 'country red');
+            };
+
+            const handleYear2025 = () => {
+                toggleInteraction(false);
+                clearCountryHighlights();
+                clearProvinceHighlights();
+                
+                // 在动画开始前更新杭州标签（带动画，与地图缩放同步）
+                updateHangzhouLabel('2025', true);
+                
+                // 在缩放开始时立即淡出tooltip（与缩放动画同步）
+                fadeOutProvinceTooltip(ZOOM_DURATION);
+                
+                svg.transition()
+                    .duration(ZOOM_DURATION)
+                    .ease(d3.easeCubicInOut)
+                    .call(zoom.transform, initialTransform)
+                    .on('end', () => {
+                        applyCountryHighlights();
+                        // 缩放完成后淡入tooltip
+                        updateProvinceHighlight('2025', 'fadeInOnly');
+                        // 动画结束后显示其他城市（不带动画，不影响杭州）
+                        updateOtherCities('2025');
+                        toggleInteraction(true);
+                    });
+            };
+
+            const handleYear2018 = (year = '2018') => {
+                clearCountryHighlights();
+                const zhejiangProvince = provinceFeatures.find(d => 
+                    d.properties.name && d.properties.name.includes('浙江')
+                );
+                
+                if (zhejiangProvince) {
+                    // 先更新省份高亮和城市显示（不更新tooltip位置）
+                    g.selectAll('path.province').each(function(d) {
+                        const provinceName = d.properties.name;
+                        const shouldHighlight = shouldProvinceBeHighlighted(provinceName, year);
+                        d3.select(this)
+                            .attr('class', shouldHighlight ? 'province highlighted' : 'province')
+                            .style('fill', shouldHighlight ? '#ff5001' : '#303030');
+                    });
+                    updateCitiesDisplay(year, true);
+                    // 在缩放开始时立即淡出tooltip（与缩放动画同步），缩放完成后淡入
+                    zoomToRegion(zhejiangProvince, ZOOM_DURATION, 8, 
+                        () => {
+                            // 缩放开始时立即淡出tooltip
+                            fadeOutProvinceTooltip(ZOOM_DURATION);
+                        },
+                        () => {
+                            // 缩放完成后淡入tooltip
+                            showProvinceTooltipIfNeeded(year, 'fadeInOnly');
+                        }
+                    );
+                }
+            };
+
+            const handleOtherYears = (year) => {
+                if (chinaData) {
+                    clearCountryHighlights();
+                    applyCountryHighlights();
+                    updateProvinceHighlight(year);
+                    updateCitiesDisplay(year);
+                    zoomToRegion(chinaData);
+                }
+            };
+
+            // 设置初始缩放
+            const initialScale = 0.8;
+            const initialTransform = d3.zoomIdentity
+                .translate(width / 2 * (1 - initialScale), height / 2 * (1 - initialScale))
+                .scale(initialScale);
+            svg.call(zoom.transform, initialTransform);
+            updateYearLabelPosition(5);
+            
+            // 初始显示省份 tooltip
+            showProvinceTooltipIfNeeded('2025');
+
+            // 绑定时间轴点击事件
+            timelineDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    const year = dot.getAttribute('data-year');
+                    currentYear = year;
+                    
+                    timelineDots.forEach(d => d.classList.remove('active'));
+                    dot.classList.add('active');
+                    
+                    yearLabel.textContent = year;
+                    updateYearLabelPosition(index);
+                    yearLabel.style.opacity = '1';
+                    
+                    if (year === '2025') {
+                        handleYear2025();
+                    } else {
+                        // 其他年份（2015, 2018, 2021, 2023, 2024）使用和 2018 相同的处理逻辑
+                        handleYear2018(year);
+                    }
+                });
+            });
+        })
+        .catch(error => {
+            console.error('加载地图数据失败:', error);
+            document.getElementById('map').innerHTML = 
+                '<div class="loading" style="color: #e74c3c;">加载地图数据失败，请检查网络连接</div>';
+        });
+    </script>
+</body>
+</html>
+

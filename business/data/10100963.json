@@ -1,0 +1,39 @@
+{
+    "status": 0,
+    "message": "OK",
+    "data": {
+      "total": 420,
+      "page_size": 10,
+      "next_page_url": "/v2/user/10100963/articles?badge=&cate_id=0&order=default&page=3&public_status=0&role_id=",
+      "list": [
+        {
+          "expand": "",
+          "id": 11475509,
+          "vid": "Rd0Nq7M8DnvQO2Vj",
+          "allow_download_flags": {
+            "team": true,
+            "vip": true,
+            "reward": true
+          },
+          "reward_amounts": [
+            660,
+            880,
+            1660
+          ],
+          "token": "",
+          "public_status": 0,
+          "public_show_status": 0,
+          "status": 0,
+          "is_show": 1,
+          "is_audit": true,
+          "quality": 1,
+          "ip_location": "",
+          "video": null,
+          "jinque": {},
+          "allow_ai_comment": true,
+          "is_sorted_by_user": true,
+          "is_muse_article": false
+        }
+      ]
+    }
+  }

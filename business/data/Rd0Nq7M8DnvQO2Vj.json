@@ -1,0 +1,158 @@
+{
+    "status": 0,
+    "message": "OK",
+    "data": {
+      "mid": "Rd0Nq7M8DnvQO2Vj",
+      "appId": 1,
+      "resourceTarget": "selfhost",
+      "type": "video",
+      "private": 0,
+      "title": "B站游戏 | Project Doll",
+      "cover": "https://oss-xpc0.xpccdn.com/newupload/assets/article/cover/2021/8/61274de56f088",
+      "description": "",
+      "duration": 114,
+      "danmaku": false,
+      "status": "transcoded",
+      "categories": [
+        "广告",
+        "游戏娱乐",
+        "动画",
+        "三维CG"
+      ],
+      "keywords": [
+        "角色动画",
+        "哔哩哔哩",
+        "与光同尘",
+        "三维"
+      ],
+      "resource": {
+        "progressive": [
+          {
+            "resourceId": 8992823,
+            "vendor": "ucloud",
+            "bucket": "xpc-bj",
+            "profile": "高清 1080p",
+            "quality": "1080p",
+            "mime": "video/mp4",
+            "bitrate": 5055173,
+            "fps": "25/1",
+            "codecName": "h264 / aac",
+            "codedWidth": 1920,
+            "codedHeight": 1088,
+            "filesize": 72460230,
+            "width": 1920,
+            "height": 1080,
+            "url": "",
+            "backupUrl": "",
+            "s3Url": "s3://ucloud@cn-bj/xpc-bj/09aeb82f-8c6b-4aa3-b743-6e1b55f1183b.mp4"
+          },
+          {
+            "resourceId": 8992816,
+            "vendor": "ucloud",
+            "bucket": "xpc-bj",
+            "profile": "标清 720p",
+            "quality": "720p",
+            "mime": "video/mp4",
+            "bitrate": 2486334,
+            "fps": "25/1",
+            "codecName": "h264 / aac",
+            "codedWidth": 1280,
+            "codedHeight": 720,
+            "filesize": 35638814,
+            "width": 1280,
+            "height": 720,
+            "url": "https://us-xpc5.xpccdn.com/8df8c7eb-d874-40a8-aae2-681c64f7dac4.mp4?j=%7B%22userId%22%3A0%2C%22deviceId%22%3A%2229e483e7-1c5e-4679-9922-e28d49c02516%22%2C%22ip%22%3A%22116.148.126.56%2C27.221.124.51%22%7D",
+            "backupUrl": "",
+            "s3Url": "s3://ucloud@cn-bj/xpc-bj/8df8c7eb-d874-40a8-aae2-681c64f7dac4.mp4"
+          },
+          {
+            "resourceId": 8992815,
+            "vendor": "ucloud",
+            "bucket": "xpc-bj",
+            "profile": "流畅 360p",
+            "quality": "360p",
+            "mime": "video/mp4",
+            "bitrate": 265287,
+            "fps": "25/1",
+            "codecName": "h264 / aac",
+            "codedWidth": 640,
+            "codedHeight": 368,
+            "filesize": 3802598,
+            "width": 640,
+            "height": 360,
+            "url": "https://us-xpc5-l2.xpccdn.com/0d210009-d9b1-4256-8e16-e651e74212f1.mp4?j=%7B%22userId%22%3A0%2C%22deviceId%22%3A%2229e483e7-1c5e-4679-9922-e28d49c02516%22%2C%22ip%22%3A%22116.148.126.56%2C27.221.124.51%22%7D",
+            "backupUrl": "",
+            "s3Url": "s3://ucloud@cn-bj/xpc-bj/0d210009-d9b1-4256-8e16-e651e74212f1.mp4"
+          }
+        ],
+        "sprite": {
+          "interval": 3,
+          "subImageWidth": 960,
+          "subImageHeight": 540,
+          "matrixWidth": 10,
+          "matrixHeight": 10,
+          "images": [
+            "https://us-xpc5.xpccdn.com/df30e9da-87fa-442e-a20d-f7be9b98cc81/snapshot-00000.jpg?iopstyle=spriteCompress"
+          ],
+          "originImages": [
+            "https://us-xpc5.xpccdn.com/df30e9da-87fa-442e-a20d-f7be9b98cc81/snapshot-00000.jpg"
+          ]
+        },
+        "remainSprite": {
+          "interval": 3,
+          "subImageWidth": 200,
+          "subImageHeight": 112.5,
+          "matrixWidth": 10,
+          "matrixHeight": 10,
+          "images": [
+            "https://us-xpc5.xpccdn.com/9764a467-dd3e-4a0b-84dc-e93d1ff22de5/snapshot-00000.jpg?iopstyle=spriteCompress"
+          ],
+          "originImages": [
+            "https://us-xpc5.xpccdn.com/9764a467-dd3e-4a0b-84dc-e93d1ff22de5/snapshot-00000.jpg"
+          ]
+        },
+        "snapshot": [
+          {
+            "second": 1,
+            "url": "https://us-xpc5.xpccdn.com/3e6ef52a-2404-490f-80e9-a1237efb08f3.jpeg"
+          }
+        ]
+      },
+      "owner": {
+        "id": 11926702,
+        "webUrl": "https://www.xinpianchang.com/u11926702",
+        "username": "与光同尘（上海）",
+        "avatar": "https://oss-xpc0.xpccdn.com/passport/avatar/11926702/2024/10/670640a8d6898.png",
+        "about": "创制一体✨\n创意 制作 AI VFX｜All in House🏠",
+        "verifyDescription": "",
+        "authorType": 1,
+        "occupation": "",
+        "vipStatus": 3,
+        "vipFlag": 15,
+        "userGroups": [
+          {
+            "id": 1,
+            "group_name": "普通用户一组",
+            "group_code": "UC001"
+          },
+          {
+            "id": 26,
+            "group_name": "登录发券",
+            "group_code": "LOGIN_COUPON"
+          },
+          {
+            "id": 21,
+            "group_name": "素材企业授权订单用户组",
+            "group_code": "STOCK_ENTERPRISE_USERS"
+          }
+        ]
+      },
+      "deviceId": "29e483e7-1c5e-4679-9922-e28d49c02516",
+      "currentUser": {
+        "userId": 0,
+        "deviceId": "29e483e7-1c5e-4679-9922-e28d49c02516",
+        "ip": "116.148.126.56,27.221.124.51"
+      },
+      "createdAt": "2021-08-26T17:00:08+08:00"
+    }
+  }
